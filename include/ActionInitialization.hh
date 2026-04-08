@@ -1,0 +1,20 @@
+#ifndef ActionInitialization_h
+#define ActionInitialization_h
+
+#include "G4VUserActionInitialization.hh"
+
+class DetectorConstruction;
+
+class ActionInitialization : public G4VUserActionInitialization
+{
+public:
+    ActionInitialization(DetectorConstruction* det);
+    virtual ~ActionInitialization();
+
+    virtual void Build() const;
+
+private:
+    DetectorConstruction* fDetector;
+};
+
+#endif
